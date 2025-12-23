@@ -59,7 +59,7 @@ pub fn patch_check_request_default(
     url: &str,
     request: PatchCheckRequest,
 ) -> anyhow::Result<PatchCheckResponse> {
-    shorebird_info!("Sending patch check request: {:?}", request);
+    shorebird_info!("Sending patch check {:?}: {:?}", url, request);
     let client = reqwest::blocking::Client::new();
     let result = client.post(url).json(&request).send();
     let response = handle_network_result(result)?.json()?;
@@ -68,6 +68,7 @@ pub fn patch_check_request_default(
 }
 
 pub fn download_file_default(url: &str) -> anyhow::Result<Vec<u8>> {
+     shorebird_info!("download request to {}: {:?}", url, request);
     let client = reqwest::blocking::Client::new();
     let result = client.get(url).send();
     let response = handle_network_result(result)?;

@@ -18,7 +18,7 @@ const DEFAULT_BASE_URL: &str = "DEFAULT_BASE_URL should be mocked using mockito:
 
 /// cbindgen:ignore
 #[cfg(not(test))]
-const DEFAULT_BASE_URL: &str = "https://api.shorebird.dev";
+const DEFAULT_BASE_URL: &str = "http://localhost:5178";
 
 /// cbindgen:ignore
 const DEFAULT_CHANNEL: &str = "stable";
@@ -129,6 +129,7 @@ pub fn set_config(
             patch_public_key: yaml.patch_public_key.to_owned(),
         };
         shorebird_debug!("Updater configured with: {:?}", new_config);
+        println!("Updater configured with: {:?}", new_config);
         *config = Some(new_config);
 
         Ok(())
